@@ -65,4 +65,3 @@ src/
 
 - Testes automatizados para as funções de normalização.
 - Ordenação da lista por nome.
-- Ocultar parte do CPF na tela colocando ***, por causa da LGPD.
