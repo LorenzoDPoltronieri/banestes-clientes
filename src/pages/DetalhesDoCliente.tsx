@@ -16,7 +16,7 @@ export function DetalhesDoCliente() {
                         Não existe cliente com o identificador "{id}". Clientes cadastrados nesta sessão
                         deixam de existir ao recarregar a página.
                     </p>
-                    <Link to ="/">Voltar para lista</Link>
+                    <Link to ="/" className="link-voltar">Voltar para lista</Link>
                 </section>
             )   ;
         }
@@ -35,13 +35,13 @@ export function DetalhesDoCliente() {
 
         return(
             <section>
-                <Link to ="/">Voltar para a lista</Link>
+                <Link to ="/" className="link-voltar">Voltar para a lista</Link>
                 <h1>{nomeExibicao(cliente)}</h1>
 
                 {/*  todas as informações do cliente*/}
-                <section aria-labelledby="titulo-dados">
+                <section className="cartao" aria-labelledby="titulo-dados">
                     <h2 id="titulo-dados">Dados do Cliente</h2>
-                    <dl>
+                    <dl className="ficha">
                         <dt>Nome civil</dt>
                         <dd>{cliente.nome}</dd>
 
@@ -90,19 +90,19 @@ export function DetalhesDoCliente() {
 
 
                 {/*Todas as contas dos clientes */}
-                <section aria-labelledby="titulo-contas">
-                        <h2 id="titulo-contas">Contas {(contasDoCliente.length)}</h2>
+                <section className="cartao" aria-labelledby="titulo-contas">
+                        <h2 id="titulo-contas">Contas ({contasDoCliente.length})</h2>
 
                         {contasDoCliente.length === 0 ? (
                             <p>Esse cliente não tem contas.</p>
                         ) : (
                            <>
-                           <p>Saldo Total: {formatarMoeda(saldoTotal)}</p>
-                           <ul>
+                           <p className="destaque">Saldo Total: {formatarMoeda(saldoTotal)}</p>
+                           <ul className="lista-contas">
                                 {contasDoCliente.map((conta) => (
-                                    <li key = {conta.id}>
+                                    <li key = {conta.id} className="cartao-conta">
                                         <h3>{conta.tipo === "corrente" ? "Conta corrente" : "Conta poupança"}</h3>
-                                        <dl>
+                                        <dl className="ficha">
                                             <dt>Identificador</dt>
                                             <dd>{conta.id}</dd>
 
@@ -124,11 +124,11 @@ export function DetalhesDoCliente() {
                 </section>
 
                 {/*A agencia do cliente */}
-                <section aria-labelledby="titulo-agencia">
+                <section className="cartao" aria-labelledby="titulo-agencia">
                     <h2 id="titulo-agencia">Agencia</h2>
 
                     {agencia ?(
-                        <dl>
+                        <dl className="ficha">
                             <dt>Nome</dt>
                             <dd>{agencia.nome}</dd>
 
@@ -144,7 +144,7 @@ export function DetalhesDoCliente() {
                             <dd>{agencia.id}</dd>
                         </dl>
                     ) : (
-                        <p>
+                        <p className="alerta">
                              A agência de código {cliente.codigoAgencia} não foi encontrada nos dados do banco
                         </p>
                     )}
@@ -153,8 +153,5 @@ export function DetalhesDoCliente() {
             </section>
 
         )
-
-
-
 
 }

@@ -62,8 +62,8 @@ return(
             <h1>Clientes</h1>
 
             {/*campo de busca*/}
-            <div>
-                <label htmlFor="busca">Buscar por ou CPF/CNPJ</label>
+            <div className="busca">
+                <label htmlFor="busca">Buscar por nome ou CPF/CNPJ</label>
                 <input
                 id="busca"
                 type="search"
@@ -72,7 +72,7 @@ return(
                     setBusca(e.target.value);
                     setPagina(1);
                 }}
-                placeholder="EX.: Ana ou 111.222.333-44"
+                placeholder="Ex.: Ana ou 111.222.333-44"
                 />
             </div>
 

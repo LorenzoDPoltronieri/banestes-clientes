@@ -84,7 +84,7 @@ const {
       <p>Campos marcados com * são obrigatórios.</p>
 
       {/* noValidate: desliga a validação do navegador, para valerem as mensagens do Zod */}
-      <form onSubmit={handleSubmit(salvar)} noValidate>
+      <form className="cartao formulario"onSubmit={handleSubmit(salvar)} noValidate>
         <Campo id="nome" rotulo="Nome completo" erro={errors.nome?.message} obrigatorio>
           <input
             id="nome"
@@ -215,11 +215,11 @@ const {
           </select>
         </Campo>
 
-        <div>
+        <div className="acoes-formulario">
           <button type="submit" disabled={isSubmitting}>
             Cadastrar cliente
           </button>
-          <Link to="/">Cancelar</Link>
+          <Link to="/" className="botao-secundario">Cancelar</Link>
         </div>
       </form>
     </section>

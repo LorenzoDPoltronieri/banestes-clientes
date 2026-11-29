@@ -351,3 +351,123 @@ select[aria-invalid="true"] {
     color: var(--cor-texto-suave);
   }
 }
+
+/*CARTÕES E PÁGINA DE DETALHES */
+.link-voltar {
+  display: inline-block;
+  margin-bottom: var(--espaco-3);
+}
+
+/* Bloco branco com borda e sombra */
+.cartao {
+  margin-bottom: var(--espaco-4);
+  padding: var(--espaco-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+}
+
+/* Ficha  */
+.ficha {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--espaco-2) var(--espaco-4);
+  margin: 0;
+}
+
+.ficha dt {
+  color: var(--cor-texto-suave);
+  font-weight: 600;
+}
+
+.ficha dd {
+  margin: 0;
+}
+
+.destaque {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Contas lado a lado: quantas couberem, cada uma com pelo menos 260px */
+.lista-contas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--espaco-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cartao-conta {
+  padding: var(--espaco-3);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+}
+
+/* Aviso de problema nos dados (ex.: agência não encontrada) */
+.alerta {
+  margin: 0;
+  padding: var(--espaco-3);
+  border-left: 4px solid var(--cor-erro);
+  border-radius: var(--raio);
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+}
+
+/* FORMULÁRIO*/
+
+/* Duas colunas de campos no computador */
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--espaco-3) var(--espaco-4);
+}
+
+.mensagem-erro {
+  margin: var(--espaco-1) 0 0;
+  font-size: 0.875rem;
+}
+
+/* Os botões ocupam a largura inteira do formulário, abaixo dos campos */
+.acoes-formulario {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-2);
+}
+
+/* Link com aparência de botão secundário (ex.: "Cancelar") */
+.botao-secundario {
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.botao-secundario:hover {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+/* Telas pequenas (celular): tudo em uma coluna só*/
+@media (max-width: 700px) {
+  .ficha {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .ficha dd {
+    margin-bottom: var(--espaco-3);
+  }
+
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+}
