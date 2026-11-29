@@ -11,7 +11,7 @@ Os dados são lidos em tempo real de uma planilha do Google (em formato CSV) e t
 - Página de detalhes com todas as informações do cliente, suas contas (com saldo total) e sua agência.
 - Cadastro de novo cliente com validação, salvo apenas em memória (some ao recarregar a página).
 - Layout responsivo (no celular, a tabela vira cartões) e cuidados de acessibilidade testados pelo Lighthouse.
--   
+- CPFs parcialmente ocultos por padrão, com opção de revelar (privacidade, LGPD). O CNPJ aparece completo, por ser um dado público.
 
 ## Tecnologias
 
