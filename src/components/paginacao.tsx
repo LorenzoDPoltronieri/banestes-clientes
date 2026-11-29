@@ -9,7 +9,7 @@ export function Paginacao({paginaAtual, totalPaginas, aoMudarPagina}: PaginacaoP
     if(totalPaginas <= 1) return null;
 
 return (
-    <nav aria-label="Paginação da lista de clientes">
+    <nav className= "paginacao" aria-label="Paginação da lista de clientes">
       <button
         type="button"
         onClick={() => aoMudarPagina(paginaAtual - 1)}

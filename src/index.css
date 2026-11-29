@@ -215,3 +215,139 @@ select[aria-invalid="true"] {
 [role="status"] {
   color: var(--cor-texto-suave);
 }
+
+
+/* utilitarios*/
+
+/* Esconde da tela, mas continua sendo lido pelo leitor de tela */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Caixa de aviso (ex.: busca sem resultado) */
+.aviso {
+  padding: var(--espaco-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  text-align: center;
+}
+
+/* LISTA DE CLIENTES */
+
+.busca {
+  max-width: 28rem;
+  margin-bottom: var(--espaco-3);
+}
+
+.contagem {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+}
+
+.tabela th,
+.tabela td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--cor-borda);
+  text-align: left;
+}
+
+.tabela th {
+  background: var(--cor-primaria-clara);
+  color: var(--cor-texto-suave);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* A última linha não precisa de borda embaixo */
+.tabela tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Destaca a linha com o mouse em cima */
+.tabela tbody tr:hover {
+  background: var(--cor-fundo);
+}
+
+/* Paginação */
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-4);
+}
+
+.paginacao span {
+  color: var(--cor-texto-suave);
+}
+
+/*Telas pequenas para celular celular*/
+@media (max-width: 700px) {
+  .tabela,
+  .tabela tbody,
+  .tabela tr,
+  .tabela td {
+    display: block;
+    width: 100%;
+  }
+
+  /* Os títulos das colunas somem: cada informação ganha o seu rótulo */
+  .tabela thead {
+    display: none;
+  }
+
+  .tabela {
+    border: none;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .tabela tr {
+    margin-bottom: var(--espaco-3);
+    padding: var(--espaco-2) 0;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-superficie);
+    box-shadow: var(--sombra);
+  }
+
+  .tabela tbody tr:hover {
+    background: var(--cor-superficie);
+  }
+
+  .tabela td {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+    padding: 0.5rem 1rem;
+    border-bottom: none;
+  }
+
+  /* Mostra o rótulo (data-rotulo) antes de cada informação */
+  .tabela td::before {
+    content: attr(data-rotulo);
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+  }
+}

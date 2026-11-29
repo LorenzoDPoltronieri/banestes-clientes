@@ -77,10 +77,12 @@ return(
             </div>
 
               {/* aria-live: o leitor de tela anuncia a contagem quando ela muda */}
-              <p aria-live="polite">{textoResultado}</p>
+                <p className="contagem" aria-live="polite">
+                  {textoResultado}
+                </p>
 
             {clientesFiltrados.length ===0 ? (
-                <div>
+                <div className="aviso">
                     <p>Nenhum Cliente encontrado para "{busca}".</p>
                     <button type="button" onClick={() =>{
                         setBusca("");
@@ -91,8 +93,8 @@ return(
                 </div>
             ) : (
             <>
-        <table>
-          <caption>Lista de clientes do banco</caption>
+        <table className="tabela">
+          <caption className="visualmente-oculto">Lista de clientes do banco</caption>
           <thead>
             <tr>
               <th scope="col">Nome</th>
@@ -105,11 +107,11 @@ return(
           <tbody>
             {clientesDaPagina.map((cliente) => (
               <tr key={cliente.id}>
-                <td>{nomeExibicao(cliente)}</td>
-                <td>{formatarCpfCnpj(cliente.cpfCnpj)}</td>
-                <td>{tipoPessoa(cliente.cpfCnpj)}</td>
-                <td>{nomeDaAgencia(cliente.codigoAgencia)}</td>
-                <td>
+                <td data-rotulo="Nome">{nomeExibicao(cliente)}</td>
+                <td data-rotulo="CPF / CNPJ">{formatarCpfCnpj(cliente.cpfCnpj)}</td>
+                <td data-rotulo="Tipo">{tipoPessoa(cliente.cpfCnpj)}</td>
+                <td data-rotulo="Agencia">{nomeDaAgencia(cliente.codigoAgencia)}</td>
+                <td data-rotulo="Ações">
                   <Link
                     to={`/clientes/${cliente.id}`}
                     aria-label={`Ver detalhes de ${nomeExibicao(cliente)}`}
