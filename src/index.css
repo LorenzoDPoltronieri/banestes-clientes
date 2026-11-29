@@ -471,3 +471,30 @@ select[aria-invalid="true"] {
     grid-template-columns: 1fr;
   }
 }
+
+/*PRIVACIDADE DOS CPFs (LGPD)*/
+
+/* Contagem de resultados e botão "Mostrar CPFs", lado a lado */
+.barra-lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  margin-bottom: var(--espaco-3);
+}
+
+.barra-lista .contagem {
+  margin: 0;
+}
+
+button.botao-secundario:hover:not(:disabled) {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+/* Botão pequeno, ao lado de uma informação (ex.: "Mostrar" CPF) */
+.botao-pequeno {
+  margin-left: var(--espaco-2);
+  padding: 0.125rem 0.625rem;
+  font-size: 0.8rem;
+}

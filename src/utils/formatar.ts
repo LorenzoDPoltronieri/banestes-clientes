@@ -36,3 +36,10 @@ export function formatarData(data: Date): string {
 export function nomeExibicao(cliente: Cliente): string {
   return cliente.nomeSocial ?? cliente.nome;
 }
+
+export function mascararCpfCnpj(valor: string): string {
+  if (valor.length === 11) {
+    return `***.${valor.slice(3, 6)}.${valor.slice(6, 9)}-**`;
+  }
+  return formatarCpfCnpj(valor);
+}

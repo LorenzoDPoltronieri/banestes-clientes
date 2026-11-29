@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useDados } from "../context/useDados";
-import { formatarCpfCnpj, tipoPessoa, nomeExibicao } from "../utils/formatar";
+import { formatarCpfCnpj, mascararCpfCnpj, tipoPessoa, nomeExibicao } from "../utils/formatar";
 import { simplificarTexto, apenasDigitos, } from "../utils/normalizar";
 import { Paginacao } from "../components/paginacao";
 
@@ -11,6 +11,8 @@ const ITENS_POR_PAGINA = 10;
 export function ListaClientes() {
     const{clientes, agencias} = useDados();
 
+    //os CPFs começam ocultos; o usuário pode revelar se precisar
+    const [mostrarDocumentos, setMostrarDocumentos] = useState(false);
     //Oque o usuario digitou na caixa de busca.
     const[busca, setBusca] = useState("");
     // Página atual da lista (começa na 1)
@@ -76,10 +78,20 @@ return(
                 />
             </div>
 
-              {/* aria-live: o leitor de tela anuncia a contagem quando ela muda */}
-                <p className="contagem" aria-live="polite">
-                  {textoResultado}
-                </p>
+                    {/* Contagem de resultados + botão para mostrar ou ocultar os CPFs */}
+            <div className="barra-lista">
+              <p className="contagem" aria-live="polite">
+                {textoResultado}
+              </p>
+              <button
+                type="button"
+                className="botao-secundario"
+                aria-pressed={mostrarDocumentos}
+                onClick={() => setMostrarDocumentos((atual) => !atual)}
+              >
+                {mostrarDocumentos ? "Ocultar CPFs" : "Mostrar CPFs completos"}
+              </button>
+            </div>
 
             {clientesFiltrados.length ===0 ? (
                 <div className="aviso">
@@ -108,7 +120,7 @@ return(
             {clientesDaPagina.map((cliente) => (
               <tr key={cliente.id}>
                 <td data-rotulo="Nome">{nomeExibicao(cliente)}</td>
-                <td data-rotulo="CPF / CNPJ">{formatarCpfCnpj(cliente.cpfCnpj)}</td>
+                <td data-rotulo="CPF/CNPJ">{mostrarDocumentos  ? formatarCpfCnpj(cliente.cpfCnpj)  : mascararCpfCnpj(cliente.cpfCnpj)}</td>
                 <td data-rotulo="Tipo">{tipoPessoa(cliente.cpfCnpj)}</td>
                 <td data-rotulo="Agencia">{nomeDaAgencia(cliente.codigoAgencia)}</td>
                 <td data-rotulo="Ações">

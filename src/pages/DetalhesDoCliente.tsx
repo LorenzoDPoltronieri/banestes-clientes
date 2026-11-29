@@ -1,12 +1,16 @@
 import { Link, useParams } from "react-router-dom";
 import { useDados } from "../context/useDados";
-import { formatarCpfCnpj, formatarData, formatarMoeda, nomeExibicao, tipoPessoa} from "../utils/formatar";
+import { formatarCpfCnpj, mascararCpfCnpj,formatarData, formatarMoeda, nomeExibicao, tipoPessoa} from "../utils/formatar";
+import { useState } from "react";
 
 export function DetalhesDoCliente() {
         const {id} = useParams();
         const {clientes, contas, agencias} = useDados();
 
         const cliente = clientes.find((c) => c.id === id)
+
+          //o CPF começa oculto; o usuário pode revelar se precisar
+        const [mostrarDocumento, setMostrarDocumento] = useState(false);
 
         if(!cliente){
             return (
@@ -54,7 +58,22 @@ export function DetalhesDoCliente() {
                         )}
 
                         <dt>{ehEmpresa ? "CNPJ" : "CPF"}</dt>
-                        <dd>{formatarCpfCnpj(cliente.cpfCnpj)}</dd>
+                        <dd>
+                            {mostrarDocumento
+                          ? formatarCpfCnpj(cliente.cpfCnpj)
+                          : mascararCpfCnpj(cliente.cpfCnpj)}{" "}
+                            {/* O botão só aparece para CPF (o CNPJ já aparece completo) */}
+                            {!ehEmpresa && (
+                              <button
+                                type="button"
+                                className="botao-pequeno"
+                                aria-pressed={mostrarDocumento}
+                                onClick={() => setMostrarDocumento((atual) => !atual)}
+                         >
+                            {mostrarDocumento ? "Ocultar" : "Mostrar"}
+                          </button>
+                        )}
+                          </dd>
 
 
                         {/*So aparece se o cliente tiver RG */}
